@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">UTH SmartTasks</string>
+    <string name="facebook_app_id">2072904449783873</string>
+    <string name="facebook_client_token">e0114214124f4cec2d036a73dda2fd0c</string>
+    <string name="fb_login_protocol_scheme">fb2072904449783873</string>
+</resources>
