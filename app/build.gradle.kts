@@ -73,6 +73,24 @@ dependencies {
     implementation("com.google.android.gms:play-services-auth:21.1.0")
     implementation("io.coil-kt:coil-compose:2.6.0")
     implementation("androidx.navigation:navigation-compose:2.8.0")
+    implementation("com.squareup.retrofit2:retrofit:2.9.0")// app/build.gradle.kts
+
+    dependencies {
+        // Import the Firebase BoM
+        implementation(platform("com.google.firebase:firebase-bom:34.5.0")) // Use the latest version available
+
+        // Add the dependency for the Firebase library you want to use.
+        // When using the BoM, you don't specify versions in the Firebase library dependencies.
+        implementation("com.google.firebase:firebase-firestore")
+
+        // You can also add other Firebase products without version numbers
+        implementation("com.google.firebase:firebase-auth")
+        implementation("com.google.firebase:firebase-analytics")
+    }
+    implementation("com.squareup.retrofit2:converter-gson:2.9.0")
+    implementation("io.coil-kt:coil-compose:2.5.0")
+    implementation("com.google.firebase:firebase-firestore") // ktx = Kotlin Extensions (rất quan trọng)
+// Để tải hình ảnh (nếu cần)
 
     // --- THAY ĐỔI Ở ĐÂY ---
     // Xóa các dòng facebook cũ và thay bằng dòng này để đảm bảo tính nhất quán
@@ -80,4 +98,6 @@ dependencies {
 
     implementation("com.google.firebase:firebase-messaging")
 
+    // Thêm dòng này để có bộ icon MỞ RỘNG (Work, Sync, PriorityHigh...)
+    implementation("androidx.compose.material:material-icons-extended:1.6.8")
 }

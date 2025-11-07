@@ -20,7 +20,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import coil.compose.rememberAsyncImagePainter
+// ✅ ĐẢM BẢO BẠN ĐÃ IMPORT CÁI NÀY
+import com.example.uthsmarttasks.data.FirebaseAuthManager
 import com.google.firebase.auth.FirebaseUser
+import com.example.uthsmarttasks.navigation.AppRoutes
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -30,11 +33,9 @@ fun ProfileScreen(user: FirebaseUser?, navController: NavController) {
             TopAppBar(
                 title = { Text("Profile", color = Color.White) },
                 navigationIcon = {
+                    // ✅ SỬA LỖI 1: NÚT NÀY GIỜ CHỈ ĐỂ QUAY LẠI
                     IconButton(onClick = {
-                        com.example.uthsmarttasks.data.FirebaseAuthManager.signOut()
-                        navController.navigate("login") {
-                            popUpTo("profile") { inclusive = true }
-                        }
+                        navController.popBackStack() // <-- Chỉ quay lại HomeScreen
                     }) {
                         Icon(
                             Icons.Default.ArrowBack,
@@ -70,22 +71,25 @@ fun ProfileScreen(user: FirebaseUser?, navController: NavController) {
             Text(user?.email ?: "No Email", color = Color.Gray, fontSize = 14.sp)
             Spacer(modifier = Modifier.height(50.dp))
 
+            // ✅ SỬA LỖI 2: ĐỔI TÊN NÚT VÀ GIỮ NGUYÊN LOGIC ĐĂNG XUẤT
             Button(
                 onClick = {
-                    com.example.uthsmarttasks.data.FirebaseAuthManager.signOut()
+                    // Logic đăng xuất đã đúng
+                    FirebaseAuthManager.signOut()
                     navController.navigate("login") {
-                        popUpTo("profile") { inclusive = true }
+                        // Xóa toàn bộ lịch sử (Home, Profile) để về Login
+                        popUpTo(AppRoutes.HOME) { inclusive = true }
                     }
                 },
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF0078D4)),
+                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFD32F2F)), // <-- Đổi sang màu đỏ
                 shape = RoundedCornerShape(25),
                 modifier = Modifier
                     .fillMaxWidth(0.6f)
                     .height(50.dp)
             ) {
-                Text("Back", color = Color.White, fontSize = 16.sp)
+                // ✅ ĐỔI TÊN NÚT
+                Text("Đăng xuất", color = Color.White, fontSize = 16.sp)
             }
-
         }
     }
 }
